@@ -60,10 +60,11 @@ public class Point {
     }
 
     /**
-     * Computes the vector from this point to another point.
+     * Computes the vector from another point to this point (this - p1).
      *
-     * @param p1 The other point.
-     * @return The vector from this point to the other point.
+     * @param p1 The point the vector starts from.
+     * @return The vector from p1 to this point.
+     * @throws IllegalArgumentException If both points are the same.
      */
     public Vector subtract(Point p1) {
         Double3 val = xyz.subtract(p1.xyz);

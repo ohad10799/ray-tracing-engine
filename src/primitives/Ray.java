@@ -4,6 +4,7 @@ import geometries.Intersectable.GeoPoint;
 
 import java.util.List;
 
+import static primitives.Util.alignZero;
 import static primitives.Util.isZero;
 
 /**
@@ -47,14 +48,9 @@ public class Ray {
      * @param normal    The normal vector at the intersection point.
      */
     public Ray(Point head, Vector direction, Vector normal) {
-
-        if (isZero(normal.dotProduct(direction)))
-            this.head = head.add(normal.scale(DELTA));
-        else if (normal.dotProduct(direction) > 0)
-            this.head = head.add(normal.scale(DELTA));
-        else
-            this.head = head.add(normal.scale(-DELTA));
-
+        // Move the head to the side of the surface that the ray travels to
+        double nd = alignZero(normal.dotProduct(direction));
+        this.head = head.add(normal.scale(nd >= 0 ? DELTA : -DELTA));
         this.direction = direction.normalize();
     }
 

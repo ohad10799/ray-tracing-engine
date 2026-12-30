@@ -6,10 +6,16 @@ package primitives;
  */
 public class Vector extends Point {
 
+    /**
+     * Unit vector pointing up, a common "up" direction for the camera.
+     */
     public static final Vector Y = new Vector(0, 1, 0);
-    public static final Vector Z = new Vector(0, 0, -1);
-    public static final Vector X = new Vector(1, 0, 0);
 
+    /**
+     * Unit vector pointing into the scene, a common viewing direction for the camera.
+     * Note that this is the negative direction of the Z axis: (0,0,-1).
+     */
+    public static final Vector Z = new Vector(0, 0, -1);
 
     /**
      * Constructs a new vector with the specified x, y, and z components.
@@ -119,16 +125,8 @@ public class Vector extends Point {
      * @return The normalized vector.
      */
     public Vector normalize() {
-        return new Vector(xyz.d1 / length(), xyz.d2 / length(), xyz.d3 / length());
-    }
-
-    /**
-     * Returns a string representation of this vector.
-     *
-     * @return A string representation of the vector.
-     */
-    public String toString() {
-        return super.toString();
+        double length = length();
+        return new Vector(xyz.d1 / length, xyz.d2 / length, xyz.d3 / length);
     }
 
     /**

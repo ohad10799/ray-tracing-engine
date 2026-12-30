@@ -96,11 +96,12 @@ public class CBR extends Geometries {
         return center.getX() + center.getY() + center.getZ();
     }
     /**
-     * Generate the function comment for the given function body in a markdown code block with the correct language syntax.
+     * Finds intersections only if the ray hits this bounding box.
+     * If the ray misses the box, all the geometries inside it are skipped.
      *
-     * @param  ray         description of parameter
-     * @param  maxDistance description of parameter
-     * @return             description of return value
+     * @param ray         the ray to test
+     * @param maxDistance the maximum distance of an intersection from the ray head
+     * @return the intersection points, or null if there are none
      */
     @Override
     protected List<GeoPoint> findGeoIntersectionsHelper(Ray ray, double maxDistance) {
