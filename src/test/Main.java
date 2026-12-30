@@ -1,4 +1,3 @@
-
 package test;
 
 import primitives.Double3;
